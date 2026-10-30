@@ -5,159 +5,295 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About | Desai Dhyan</title>
-  <meta name="description"
-    content="About Desai Dhyan, frontend developer with IT engineering background and strong responsive UI skills." />
+  <meta name="description" content="About Desai Dhyan, frontend developer with IT engineering background and strong responsive UI skills." />
+  <meta name="theme-color" content="#07060a" />
   <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!sessionStorage.getItem('dd-visited')) {
+          d.classList.add('is-first');
+          sessionStorage.setItem('dd-visited', '1');
+        } else {
+          d.classList.add('is-entering');
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
     rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <div class="noise"></div>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-name"><span data-chars>Dhyan</span><span class="serif" data-chars>Desai</span></div>
+      <div class="preloader-count"><span data-preload-count>0</span>%</div>
+    </div>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-mark">Dhyan <span class="serif">Desai</span></div>
+  </div>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="nav-shell">
-      <a class="brand" href="index.html" aria-label="Desai Dhyan home">
-        <img src="assets/logo-mark.png" alt="Desai Dhyan logo" class="brand-logo" />
-        <span>Desai Dhyan</span>
+      <a class="brand" href="/" aria-label="Dhyan Desai home">
+        <img src="assets/logo-mark.png" alt="" class="brand-logo" width="32" height="32" />
+        <span>Dhyan Desai</span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-drawer"
-        aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/projects">Projects</a>
-        <a href="/resume">Resume</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/"><span class="roll" data-text="Home"><span>Home</span></span></a>
+        <a href="/about"><span class="roll" data-text="About"><span>About</span></span></a>
+        <a href="/projects"><span class="roll" data-text="Projects"><span>Projects</span></span></a>
+        <a href="/resume"><span class="roll" data-text="Resume"><span>Resume</span></span></a>
       </nav>
-      <a class="resume-btn" href="mailto:dhyand86@gmail.com">Contact</a>
+      <a class="nav-cta" href="mailto:dhyand86@gmail.com" data-magnetic="0.25"><span class="status-dot"></span>
+        <span class="roll" data-text="Let's talk"><span>Let's talk</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-drawer"
+        aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
-  <div class="drawer-backdrop" data-drawer-close></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="drawer-head">
-      <span>Menu</span>
-      <button class="drawer-close" type="button" aria-label="Close menu" data-drawer-close>X</button>
-    </div>
-    <nav class="drawer-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resume.html">Resume</a>
-      <a href="mailto:dhyand86@gmail.com">Contact</a>
+
+  <aside id="mobile-drawer" class="drawer" aria-hidden="true">
+    <nav class="drawer-nav" aria-label="Mobile">
+      <a href="/" style="--i:0"><small>01</small>Home</a>
+      <a href="/about" style="--i:1"><small>02</small>About</a>
+      <a href="/projects" style="--i:2"><small>03</small>Projects</a>
+      <a href="/resume" style="--i:3"><small>04</small>Resume</a>
+      <a href="mailto:dhyand86@gmail.com" style="--i:4"><small>05</small>Contact</a>
     </nav>
+    <div class="drawer-foot">
+      <a href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a>
+      <a href="tel:+919601141469">+91 9601141469</a>
+      <span>Nadiad, Gujarat</span>
+    </div>
   </aside>
 
   <main>
-    <section class="page-hero section reveal split-hero">
-      <div class="hero-content">
-        <p class="kicker">About</p>
-        <h1>Frontend developer with an engineering mindset and design-first execution.</h1>
-        <p class="hero-text">I convert business and design goals into responsive and user-friendly interfaces that
-          perform well across devices.</p>
-      </div>
-      <div class="hero-photo">
-        <img src="assets/profile.png" alt="Desai Dhyan Portrait">
+
+    <section class="page-hero">
+      <div class="page-hero-glow" aria-hidden="true"></div>
+      <div class="container split-hero">
+        <div>
+          <p class="eyebrow" data-hero-item>About</p>
+          <h1 data-intro-split>Frontend developer with an engineering mindset and <span class="serif">design-first</span>
+            execution.</h1>
+          <p class="hero-lede" data-hero-item>I convert business and design goals into responsive and user-friendly
+            interfaces that perform well across devices.</p>
+        </div>
+        <div class="photo" data-photo>
+          <div class="photo-frame" data-parallax="0.06">
+            <img src="assets/profile.png" alt="Portrait of Desai Dhyan" width="864" height="996" />
+          </div>
+          <div class="photo-badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+              </defs>
+              <text><textPath href="#badge-circle">Frontend Developer • Nadiad •</textPath></text>
+            </svg>
+            <i class='bx bx-code-alt'></i>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="about section reveal split-grid">
-      <div>
-        <h2>Profile</h2>
-        <p>
-          I am <strong>Desai Dhyan</strong>, a web developer currently working as a <strong>Frontend Developer at
-            Creative Werk Designs</strong>.
-          I started my professional journey as a fresher and focus on building maintainable, responsive, and visually
-          polished interfaces.
-        </p>
-        <p>
-          I completed my Bachelor's in Engineering in Information Technology in 2025 from Gujarat Technological
-          University,
-          Sardar Patel Engineering College, with 8.28 CGPA and First Class with Distinction.
-        </p>
+    <section class="section container" style="padding-top:2rem">
+      <div class="profile">
+        <div class="profile-text">
+          <p class="eyebrow">(01) Profile</p>
+          <p class="statement-text" data-scrub-words style="max-width:none">Maintainable, responsive and visually
+            polished — that's the bar for every interface I ship.</p>
+          <p data-reveal>I am <strong>Desai Dhyan</strong>, a web developer currently working as a <strong>Frontend
+              Developer at Creative Werk Designs</strong>. I started my professional journey as a fresher and focus
+            on building maintainable, responsive, and visually polished interfaces.</p>
+          <p data-reveal>I completed my Bachelor's in Engineering in Information Technology in 2025 from Gujarat
+            Technological University, Sardar Patel Engineering College, with <strong>8.28 CGPA</strong> and
+            <strong>First Class with Distinction</strong>.</p>
+        </div>
+        <aside class="card info-card" data-reveal>
+          <h3>Quick info</h3>
+          <ul class="info-list">
+            <li><span>Name</span>Desai Dhyan</li>
+            <li><span>Role</span>Frontend Developer</li>
+            <li><span>Company</span>Creative Werk Designs</li>
+            <li><span>Email</span><a href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+919601141469">+91 9601141469</a></li>
+            <li><span>Location</span>Nadiad, Gujarat</li>
+          </ul>
+        </aside>
       </div>
-      <aside class="profile-card reveal">
-        <h3>Quick Info</h3>
-        <ul class="list-clean">
-          <li><strong>Name:</strong> Desai Dhyan</li>
-          <li><strong>Role:</strong> Frontend Developer</li>
-          <li><strong>Company:</strong> Creative Werk Designs</li>
-          <li><strong>Email:</strong> dhyand86@gmail.com</li>
-          <li><strong>Phone:</strong> +91 9601141469</li>
-          <li><strong>Location:</strong> Nadiad, Gujarat</li>
-        </ul>
-      </aside>
     </section>
 
-    <section class="about section reveal">
-      <div>
-        <h2>Core Strengths</h2>
-        <p>I enjoy turning Figma concepts into high-quality web interfaces and building complete full-stack flows from
-          login to checkout and order tracking.</p>
+    <div class="marquee" data-marquee aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Figma to HTML</span><i>✦</i><span>Reusable components</span><i>✦</i><span>Clean CSS</span><i>✦</i><span>Mobile-first</span><i>✦</i>
+        </div>
       </div>
-      <div class="skills-grid">
-        <article class="reveal">
-          <h3>Frontend Development</h3>
-          <p>HTML, CSS, JavaScript, React, Node.js, Express.js, basic PHP.</p>
+    </div>
+
+    <section class="section container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">(02) Core strengths</p>
+          <h2 class="display" data-split>What I'm <span class="serif">good at</span></h2>
+        </div>
+        <p class="section-lede" data-reveal>I enjoy turning Figma concepts into high-quality web interfaces and
+          building complete full-stack flows from login to checkout and order tracking.</p>
+      </header>
+      <div class="skills-grid" data-cards>
+        <article class="card" data-tilt>
+          <span class="card-num">01</span>
+          <div class="card-icon"><i class='bx bx-code-block'></i></div>
+          <h3>Frontend &amp; Full Stack</h3>
+          <p>HTML, CSS, JavaScript, React, Node.js, Express.js, PHP &amp; Laravel, WordPress.</p>
         </article>
-        <article class="reveal">
+        <article class="card" data-tilt>
+          <span class="card-num">02</span>
+          <div class="card-icon"><i class='bx bx-palette'></i></div>
           <h3>UI Implementation</h3>
           <p>Figma to HTML conversion, reusable components, and clean CSS architecture.</p>
         </article>
-        <article class="reveal">
+        <article class="card" data-tilt>
+          <span class="card-num">03</span>
+          <div class="card-icon"><i class='bx bx-devices'></i></div>
           <h3>Responsive Design</h3>
           <p>Mobile-first layouts and adaptive interfaces for all common screen sizes.</p>
         </article>
-        <article class="reveal">
-          <h3>Video Editing</h3>
-          <p>YouTube & Reels edits with clean cuts, captions, and social-ready pacing.</p>
-          <p><strong>Tools:</strong> VN, CapCut, CapCut AI features.</p>
+        <article class="card" data-tilt>
+          <span class="card-num">04</span>
+          <div class="card-icon"><i class='bx bx-movie-play'></i></div>
+          <h3>Video, Social &amp; Ads</h3>
+          <p>YouTube &amp; Reels edits with clean cuts, captions, and social-ready pacing.</p>
+          <p>Social media handle management and Meta ads for Facebook &amp; Instagram.</p>
+          <p><strong>Tools:</strong> VN, CapCut, CapCut AI, Meta Ads Manager.</p>
         </article>
       </div>
     </section>
 
-    <section class="section reveal current-focus">
-      <h2>Current Focus</h2>
-      <article class="timeline-item reveal">
-        <h3>AudioLoom (MERN)</h3>
-        <p>I started AudioLoom during my 3-month MERN internship at Pooja Infotech (Vadodara) from January 2025 to April
-          2025.</p>
-        <p>I am actively enhancing it with stronger UX and production-ready architecture across frontend and backend
-          integration.</p>
-        <p><strong>Live Project:</strong> <a href="https://audioloom.onrender.com" target="_blank"
-            rel="noopener noreferrer">audioloom.onrender.com</a></p>
-      </article>
-      <article class="timeline-item reveal">
-        <h3>CyberDom (HTML/CSS/JS)</h3>
-        <p>CyberDom is a cyber-themed, gamified coding challenge engine built with pure HTML, CSS, and JavaScript (no
-          frameworks).</p>
-        <p>It includes track-based challenges (HTML, CSS, JavaScript), a command-style input system with instant
-          feedback, and an admin portal to export registered users.</p>
-        <p><strong>Live Project:</strong> <a href="https://cyberdom.vercel.app/" target="_blank"
-            rel="noopener noreferrer">cyberdom.vercel.app</a></p>
-      </article>
-      <article class="timeline-item reveal">
-        <h3>Internship Foundation</h3>
-        <p>
-          Internship completed at <strong>Pooja Infotech, Vadodara</strong> with a MERN stack focus, covering practical
-          full-stack development and deployment workflows in a company environment focused on web development, hosting,
-          SEO, and digital services.
-        </p>
-        <p><strong>Company Website:</strong> <a href="https://www.poojainfotech.com" target="_blank"
-            rel="noopener noreferrer">poojainfotech.com</a></p>
-      </article>
+    <section class="section container" style="padding-top:0">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">(03) Current focus</p>
+          <h2 class="display" data-split>What I'm <span class="serif">building</span></h2>
+        </div>
+      </header>
+      <div class="xp-list" data-timeline>
+        <span class="xp-line" aria-hidden="true"><span class="xp-line-fill"></span></span>
+        <article class="xp-item">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <span class="xp-date">MERN</span>
+          <div class="xp-body">
+            <h3>AudioLoom</h3>
+            <p>I started AudioLoom during my 3-month MERN internship at Pooja Infotech (Vadodara) from January 2025 to
+              April 2025.</p>
+            <p>I am actively enhancing it with stronger UX and production-ready architecture across frontend and backend
+              integration.</p>
+            <p><strong>Live project:</strong> <a href="https://audioloom.onrender.com" target="_blank"
+                rel="noopener noreferrer">audioloom.onrender.com</a></p>
+          </div>
+        </article>
+        <article class="xp-item">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <span class="xp-date">HTML / CSS / JS</span>
+          <div class="xp-body">
+            <h3>CyberDom</h3>
+            <p>CyberDom is a cyber-themed, gamified coding challenge engine built with pure HTML, CSS, and JavaScript
+              (no frameworks).</p>
+            <p>It includes track-based challenges (HTML, CSS, JavaScript), a command-style input system with instant
+              feedback, and an admin portal to export registered users.</p>
+            <p><strong>Live project:</strong> <a href="https://cyberdom.vercel.app/" target="_blank"
+                rel="noopener noreferrer">cyberdom.vercel.app</a></p>
+          </div>
+        </article>
+        <article class="xp-item">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <span class="xp-date">Internship</span>
+          <div class="xp-body">
+            <h3>Internship foundation</h3>
+            <p>Internship completed at <strong>Pooja Infotech, Vadodara</strong> with a MERN stack focus, covering
+              practical full-stack development and deployment workflows in a company environment focused on web
+              development, hosting, SEO, and digital services.</p>
+            <p><strong>Company website:</strong> <a href="https://www.poojainfotech.com" target="_blank"
+                rel="noopener noreferrer">poojainfotech.com</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-big" data-contact-big aria-hidden="true">
+        <span>Let's work</span><span class="serif">together</span><span class="outline">Let's work</span><span class="serif">together</span>
+      </div>
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <p class="muted" data-reveal>Open to frontend development roles, freelance opportunities, collaboration, and
+            YouTube/Reels video editing.</p>
+          <a class="contact-email" href="mailto:dhyand86@gmail.com" data-reveal>dhyand86@gmail.com <i class='bx bx-right-arrow-alt'></i></a>
+          <div class="contact-actions" style="margin-top:2rem" data-reveal>
+            <a class="btn" href="tel:+919601141469"><i class='bx bx-phone'></i> +91 9601141469</a>
+            <a class="btn" href="/resume">View resume <i class='bx bx-right-arrow-alt'></i></a>
+          </div>
+        </div>
+        <a class="magnet-circle" href="mailto:dhyand86@gmail.com" data-magnetic="0.5" data-reveal>Say<br />hello</a>
+      </div>
     </section>
   </main>
 
-  <footer class="page-footer">
-    <p>Desai Dhyan | Frontend Developer | Nadiad, Gujarat</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/resume">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a></li>
+            <li><a href="tel:+919601141469">+91 9601141469</a></li>
+            <li><a href="https://audioloom.onrender.com" target="_blank" rel="noopener noreferrer">AudioLoom ↗</a></li>
+            <li><a href="https://cyberdom.vercel.app/" target="_blank" rel="noopener noreferrer">CyberDom ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Local time · Nadiad, Gujarat</h4>
+          <p class="footer-clock" data-clock>--:--:-- IST</p>
+        </div>
+      </div>
+      <div class="footer-name" aria-hidden="true">Dhyan Desai</div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Dhyan Desai · Frontend Developer · Nadiad, Gujarat</p>
+        <button class="to-top" type="button" data-to-top>Back to top <i class='bx bx-up-arrow-alt'></i></button>
+      </div>
+    </div>
   </footer>
-
 </body>
 
 </html>

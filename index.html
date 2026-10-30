@@ -1,158 +1,250 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Desai Dhyan | Frontend Developer</title>
-  <meta name="description"
-    content="Portfolio of Desai Dhyan, frontend developer specializing in responsive interfaces and modern web apps." />
+  <meta name="description" content="Portfolio of Desai Dhyan, frontend developer at Creative Werk Designs building responsive interfaces, MERN and Laravel web apps, plus video editing, social media and Meta ads." />
+  <meta name="theme-color" content="#07060a" />
   <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!sessionStorage.getItem('dd-visited')) {
+          d.classList.add('is-first');
+          sessionStorage.setItem('dd-visited', '1');
+        } else {
+          d.classList.add('is-entering');
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
     rel="stylesheet" />
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
-  <div class="noise"></div>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-name"><span data-chars>Dhyan</span><span class="serif" data-chars>Desai</span></div>
+      <div class="preloader-count"><span data-preload-count>0</span>%</div>
+    </div>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-mark">Dhyan <span class="serif">Desai</span></div>
+  </div>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="nav-shell">
-      <a class="brand" href="index.html" aria-label="Desai Dhyan home">
-        <img src="assets/logo-mark.png" alt="Desai Dhyan logo" class="brand-logo" />
+      <a class="brand" href="/" aria-label="Dhyan Desai home">
+        <img src="assets/logo-mark.png" alt="" class="brand-logo" width="32" height="32" />
         <span>Dhyan Desai</span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-drawer"
-        aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/projects">Projects</a>
-        <a href="/resume">Resume</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/"><span class="roll" data-text="Home"><span>Home</span></span></a>
+        <a href="/about"><span class="roll" data-text="About"><span>About</span></span></a>
+        <a href="/projects"><span class="roll" data-text="Projects"><span>Projects</span></span></a>
+        <a href="/resume"><span class="roll" data-text="Resume"><span>Resume</span></span></a>
       </nav>
-      <a class="resume-btn" href="mailto:dhyand86@gmail.com">Contact</a>
+      <a class="nav-cta" href="mailto:dhyand86@gmail.com" data-magnetic="0.25"><span class="status-dot"></span>
+        <span class="roll" data-text="Let's talk"><span>Let's talk</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-drawer"
+        aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
-  <div class="drawer-backdrop" data-drawer-close></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="drawer-head">
-      <span>Menu</span>
-      <button class="drawer-close" type="button" aria-label="Close menu" data-drawer-close>X</button>
-    </div>
-    <nav class="drawer-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="resume.html">Resume</a>
-      <a href="mailto:dhyand86@gmail.com">Contact</a>
+
+  <aside id="mobile-drawer" class="drawer" aria-hidden="true">
+    <nav class="drawer-nav" aria-label="Mobile">
+      <a href="/" style="--i:0"><small>01</small>Home</a>
+      <a href="/about" style="--i:1"><small>02</small>About</a>
+      <a href="/projects" style="--i:2"><small>03</small>Projects</a>
+      <a href="/resume" style="--i:3"><small>04</small>Resume</a>
+      <a href="mailto:dhyand86@gmail.com" style="--i:4"><small>05</small>Contact</a>
     </nav>
+    <div class="drawer-foot">
+      <a href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a>
+      <a href="tel:+919601141469">+91 9601141469</a>
+      <span>Nadiad, Gujarat</span>
+    </div>
   </aside>
 
   <main>
-    <section class="hero section">
-      <div class="hero-copy reveal">
-        <p class="kicker">Frontend Developer</p>
-        <h1>Building fast, responsive web apps with clean UI and reliable APIs.</h1>
-        <p class="hero-text">
-          I’m Dhyan Desai — a frontend developer focused on modern interfaces, responsive layouts, and full-stack MERN
-          workflows.
-        </p>
-        <div class="chip-row" aria-label="Primary skills">
-          <span class="chip">React</span>
-          <span class="chip">JavaScript</span>
-          <span class="chip">Node.js</span>
-          <span class="chip">Responsive UI</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn primary" href="projects.html">View Projects</a>
-          <a class="btn ghost" href="resume.html">View Resume</a>
-          <a class="btn ghost" href="mailto:dhyand86@gmail.com">Contact</a>
+
+    <section class="hero">
+      <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="hero-orbs" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span
+          class="orb orb-3"></span></div>
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-hero-item><span class="status-dot"></span> Frontend Developer @ Creative Werk Designs</p>
+        <h1 class="hero-title" aria-label="Dhyan Desai, frontend developer">
+          <span class="hero-line"><span data-chars>Dhyan</span></span>
+          <span class="hero-line hero-line--indent"><span class="hero-badge" aria-hidden="true"><i
+                class='bx bx-down-arrow-alt'></i></span><span class="serif" data-chars>Desai</span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-lede" data-hero-item>Building fast, responsive web apps with <em>clean UI</em> and <em>reliable
+              APIs</em>. Currently a Frontend Developer at Creative Werk Designs, focused on modern interfaces, responsive
+            layouts, and full-stack workflows.</p>
+          <div class="hero-actions" data-hero-item>
+            <a class="btn primary" href="/projects" data-magnetic="0.3">View projects <i class='bx bx-right-arrow-alt'></i></a>
+            <a class="btn" href="/resume" data-magnetic="0.3">View resume</a>
+          </div>
         </div>
       </div>
+      <div class="hero-scroll" aria-hidden="true">Scroll <span class="line"></span></div>
+    </section>
 
-      <div class="hero-metrics subtle">
-        <article class="reveal">
-          <span>2025</span>
+    <div class="marquee" data-marquee aria-label="Primary skills">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>React</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>Responsive UI</span><i>✦</i>
+          <span>Laravel</span><i>✦</i><span>WordPress</span><i>✦</i><span>Express</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Figma to HTML</span><i>✦</i><span>REST APIs</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section container">
+      <p class="eyebrow">(01) About</p>
+      <p class="statement-text" data-scrub-words>I translate business goals and Figma designs into production-ready
+        interfaces — with performance, accessibility and clean CSS as priorities. I also work end-to-end on MERN
+        projects: authentication, APIs, cart, checkout and order tracking.</p>
+      <a class="link-arrow" href="/about" data-reveal>Read more about me <i class='bx bx-right-arrow-alt'></i></a>
+    </section>
+
+    <section class="container">
+      <div class="metrics">
+        <article class="metric" data-reveal>
+          <span class="metric-value" data-count="2025" data-count-from="2015">2025</span>
           <p>B.E. Information Technology</p>
         </article>
-        <article class="reveal">
-          <span>8.28</span>
-          <p>CGPA (First Class with Distinction)</p>
+        <article class="metric" data-reveal>
+          <span class="metric-value" data-count="8.28" data-decimals="2">8.28</span>
+          <p>CGPA · First Class with Distinction</p>
         </article>
-        <article class="reveal">
-          <span>MERN</span>
+        <article class="metric" data-reveal>
+          <span class="metric-value gradient-text" data-scramble>MERN</span>
           <p>React · Node/Express · MongoDB</p>
         </article>
       </div>
     </section>
 
-    <section class="projects section reveal">
-      <div class="section-head">
-        <h2>Completed Projects</h2>
-        <p class="section-lede">A production-style MERN project with real flows and end-to-end integration.</p>
-      </div>
-      <div class="project-grid completed">
-        <article class="project-card split reveal">
-          <div>
-            <div class="project-tag">MERN Full Stack</div>
-            <h3>AudioLoom</h3>
-            <p>Audio electronics platform with product catalog, authentication, profile management, cart, checkout, and
-              order tracking.</p>
-            <div class="card-actions">
-              <a class="text-link" href="projects.html">Read Case Study</a>
-              <a class="text-link" href="https://audioloom.onrender.com" target="_blank" rel="noopener noreferrer">Live
-                Demo</a>
-            </div>
+    <section class="work" data-hscroll>
+      <div class="work-pin">
+        <div class="work-track" data-hscroll-track>
+          <div class="work-intro">
+            <p class="eyebrow">(02) Selected work</p>
+            <h2 class="display" data-split>Completed <span class="serif">projects</span></h2>
+            <p data-reveal>A production-style MERN project and a dependency-free JavaScript engine — real flows,
+              end-to-end integration.</p>
+            <p class="work-hint">Keep scrolling <i class='bx bx-right-arrow-alt'></i></p>
           </div>
-          <aside class="project-aside">
-            <p class="project-meta">React · Node/Express · MongoDB · REST</p>
-            <ul class="project-highlights">
-              <li>Auth + protected routes</li>
-              <li>Product search + details</li>
-              <li>Cart, checkout, orders</li>
-              <li>Profile + dashboard flows</li>
-            </ul>
-          </aside>
-        </article>
 
-        <article class="project-card split reveal">
-          <div>
-            <div class="project-tag">Vanilla JS / DOM</div>
-            <h3>CyberDom</h3>
-            <p>Cyber-themed, gamified coding challenge engine built with pure HTML, CSS, and JavaScript featuring
-              instant feedback.</p>
-            <div class="card-actions">
-              <a class="text-link" href="projects.html">Read Case Study</a>
-              <a class="text-link" href="https://cyberdom.vercel.app/" target="_blank" rel="noopener noreferrer">Live
-                Demo</a>
+          <article class="work-card" data-cursor="View">
+            <div class="mock mock--audio ">
+            <div class="mock-bar"><i></i><i></i><i></i><span>audioloom.onrender.com</span></div>
+            <div class="mock-inner">
+              <div class="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mock-title">AudioLoom<small>Audio electronics store</small></div>
+          </div>
+            <div class="work-info">
+              <div>
+                <span class="work-num">01 — MERN Full Stack</span>
+                <h3>AudioLoom</h3>
+                <p>Audio electronics platform with product catalog, authentication, profile management, cart,
+                  checkout, and order tracking.</p>
+                <div class="card-actions">
+                  <a class="link-arrow" href="/projects">Read case study <i class='bx bx-right-arrow-alt'></i></a>
+                  <a class="link-arrow" href="https://audioloom.onrender.com" target="_blank"
+                    rel="noopener noreferrer">Live demo <i class='bx bx-link-external'></i></a>
+                </div>
+              </div>
+              <div>
+                <p class="work-meta">React · Node/Express · MongoDB · REST</p>
+                <ul class="work-list">
+                  <li>Auth + protected routes</li>
+                  <li>Product search + details</li>
+                  <li>Cart, checkout, orders</li>
+                  <li>Profile + dashboard flows</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cursor="View">
+            <div class="mock mock--cyber ">
+            <div class="mock-bar"><i></i><i></i><i></i><span>cyberdom.vercel.app</span></div>
+            <div class="scanline"></div>
+            <div class="mock-inner">
+              <div class="terminal" data-terminal="[&quot;> cyberdom --track javascript&quot;,&quot;✓ loading challenge 07/12&quot;,&quot;> document.querySelector('#core')&quot;,&quot;✓ correct  +120 xp  streak x4&quot;]" aria-label="CyberDom terminal preview"></div>
             </div>
           </div>
-          <aside class="project-aside">
-            <p class="project-meta">HTML · CSS · JavaScript · Storage</p>
-            <ul class="project-highlights">
-              <li>Gamified challenges</li>
-              <li>Live input validation</li>
-              <li>Auth & session handling</li>
-              <li>Admin dashboard & CSV</li>
-            </ul>
-          </aside>
-        </article>
+            <div class="work-info">
+              <div>
+                <span class="work-num">02 — Vanilla JS / DOM</span>
+                <h3>CyberDom</h3>
+                <p>Cyber-themed, gamified coding challenge engine built with pure HTML, CSS, and JavaScript featuring
+                  instant feedback.</p>
+                <div class="card-actions">
+                  <a class="link-arrow" href="/projects">Read case study <i class='bx bx-right-arrow-alt'></i></a>
+                  <a class="link-arrow" href="https://cyberdom.vercel.app/" target="_blank"
+                    rel="noopener noreferrer">Live demo <i class='bx bx-link-external'></i></a>
+                </div>
+              </div>
+              <div>
+                <p class="work-meta">HTML · CSS · JavaScript · Storage</p>
+                <ul class="work-list">
+                  <li>Gamified challenges</li>
+                  <li>Live input validation</li>
+                  <li>Auth &amp; session handling</li>
+                  <li>Admin dashboard &amp; CSV</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="work-end">
+            <h3>More builds <span class="serif" style="color:var(--accent)">on the way.</span></h3>
+            <a class="btn primary" href="/projects" data-magnetic="0.3">All projects <i class='bx bx-right-arrow-alt'></i></a>
+          </div>
+        </div>
       </div>
+      <div class="work-progress" aria-hidden="true"><span></span></div>
     </section>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <h2>Skills</h2>
-        <p class="section-lede">Tools and technologies I use to build modern web interfaces.</p>
-      </div>
-      <div class="skills-grid refined">
-        <article class="reveal">
+    <section class="section container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">(03) Toolkit</p>
+          <h2 class="display" data-split>Skills &amp; <span class="serif">tools</span></h2>
+        </div>
+        <p class="section-lede" data-reveal>Tools and technologies I use to build modern web interfaces — and the
+          social-first videos around them.</p>
+      </header>
+      <div class="skills-grid" data-cards>
+        <article class="card" data-tilt>
+          <span class="card-num">01</span>
+          <div class="card-icon"><i class='bx bx-code-alt'></i></div>
           <h3>Frontend</h3>
           <div class="chip-row">
             <span class="chip"><i class='bx bxl-html5'></i> HTML</span>
@@ -161,135 +253,204 @@
             <span class="chip"><i class='bx bxl-react'></i> React</span>
           </div>
         </article>
-        <article class="reveal">
+        <article class="card" data-tilt>
+          <span class="card-num">02</span>
+          <div class="card-icon"><i class='bx bx-server'></i></div>
           <h3>Backend</h3>
           <div class="chip-row">
+            <span class="chip"><i class='bx bxl-php'></i> PHP / Laravel</span>
             <span class="chip"><i class='bx bxl-nodejs'></i> Node.js</span>
             <span class="chip"><i class='bx bx-server'></i> Express.js</span>
             <span class="chip"><i class='bx bx-transfer'></i> REST APIs</span>
             <span class="chip"><i class='bx bxl-mongodb'></i> MongoDB</span>
+            <span class="chip"><i class='bx bx-data'></i> MySQL</span>
           </div>
         </article>
-        <article class="reveal">
+        <article class="card" data-tilt>
+          <span class="card-num">03</span>
+          <div class="card-icon"><i class='bx bx-git-branch'></i></div>
           <h3>Workflow</h3>
           <div class="chip-row">
+            <span class="chip"><i class='bx bxl-wordpress'></i> WordPress</span>
             <span class="chip"><i class='bx bxl-git'></i> Git</span>
             <span class="chip"><i class='bx bxl-figma'></i> Figma to HTML</span>
             <span class="chip"><i class='bx bx-devices'></i> Responsive Design</span>
             <span class="chip"><i class='bx bx-bug'></i> Debugging</span>
           </div>
         </article>
-        <article class="reveal">
-          <h3>Video Editing</h3>
+        <article class="card" data-tilt>
+          <span class="card-num">04</span>
+          <div class="card-icon"><i class='bx bx-movie-play'></i></div>
+          <h3>Video &amp; Social</h3>
           <div class="chip-row">
             <span class="chip"><i class='bx bx-video'></i> VN</span>
-            <span class="chip"><img src="assets/capcut-logo.png" width="18" height="18" alt="CapCut"
-                class="capcut-icon"> CapCut</span>
+            <span class="chip"><img src="assets/capcut-logo.png" width="18" height="18" alt="" class="capcut-icon"> CapCut</span>
             <span class="chip"><i class='bx bxl-instagram'></i> Reels/Shorts</span>
             <span class="chip"><i class='bx bx-text'></i> Captions</span>
+            <span class="chip"><i class='bx bx-share-alt'></i> Social media</span>
+            <span class="chip"><i class='bx bxl-meta'></i> Meta Ads</span>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <h2>Video Editing</h2>
-        <p class="section-lede">Social-first edits with clean cuts, captions, and watch-time friendly pacing.</p>
-      </div>
-      <div class="two-col">
-        <div class="panel reveal">
-          <h3>What I deliver</h3>
-          <ul class="list-clean bullets">
-            <li>YouTube Shorts / Instagram Reels (9:16)</li>
-            <li>Captions, highlights, and clean pacing</li>
-            <li>Hook-first edits + retention-focused cuts</li>
-            <li>Export presets for each platform</li>
-          </ul>
+    <div class="tilt-wrap">
+    <div class="marquee marquee--tilt" data-marquee="reverse" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Pixel-clean</span><i>✦</i><span>Mobile-first</span><i>✦</i><span>Accessible</span><i>✦</i><span>Fast</span><i>✦</i>
+          <span>Reusable</span><i>✦</i><span>Deployment-ready</span><i>✦</i><span>Thoughtful UX</span><i>✦</i><span>Clean CSS</span><i>✦</i>
         </div>
-        <div class="panel reveal">
-          <h3>Tools</h3>
-          <p class="muted">VN and CapCut (including AI-assisted features when needed) with template-based styling for
-            consistent results.</p>
-          <div class="chip-row" aria-label="Editing tools">
-            <span class="chip">VN</span><span class="chip">CapCut</span><span class="chip">Auto captions</span><span
-              class="chip">Transitions</span>
+      </div>
+    </div>
+    </div>
+
+    <section class="section container video">
+      <div class="video-copy">
+        <p class="eyebrow">(04) Video, social &amp; ads</p>
+        <h2 class="display" data-split>Content that <span class="serif">gets seen</span></h2>
+        <p class="muted" data-reveal style="margin-bottom:1.5rem">Social-first edits with clean cuts, captions, and
+          watch-time friendly pacing — made in VN and CapCut (including AI-assisted features when needed). I also
+          handle social media pages and run Meta ads so the content reaches the right audience.</p>
+        <ul class="bullets">
+          <li data-reveal><span>01</span>YouTube Shorts / Instagram Reels (9:16)</li>
+          <li data-reveal><span>02</span>Captions, highlights, and clean pacing</li>
+          <li data-reveal><span>03</span>Hook-first edits + retention-focused cuts</li>
+          <li data-reveal><span>04</span>Export presets for each platform</li>
+          <li data-reveal><span>05</span>Social media handle management — posting, consistency and engagement</li>
+          <li data-reveal><span>06</span>Meta ads for Facebook &amp; Instagram — campaign setup and targeting</li>
+        </ul>
+        <div class="chip-row" aria-label="Editing tools" data-reveal>
+          <span class="chip">VN</span><span class="chip">CapCut</span><span class="chip">Auto captions</span><span
+            class="chip">Transitions</span><span class="chip">Meta Ads Manager</span>
+        </div>
+        <a class="link-arrow" href="mailto:dhyand86@gmail.com?subject=Video%20Editing%20%2F%20Social%20Media" data-reveal>Talk about video, social or ads
+          <i class='bx bx-right-arrow-alt'></i></a>
+      </div>
+      <div class="phone-wrap" data-parallax="0.12" aria-hidden="true">
+        <div class="phone" data-tilt="12">
+          <div class="phone-screen">
+            <div class="reel-frame"></div>
+            <div class="reel-frame"></div>
+            <div class="reel-frame"></div>
+            <div class="reel-caption"><span>Hook first</span><span>then deliver</span></div>
+            <div class="reel-side"><i class='bx bxs-heart'></i><i class='bx bxs-message-rounded'></i><i
+                class='bx bxs-share'></i></div>
+            <div class="reel-meta"><strong>@dhyan.edits</strong>Clean cuts · captions · pacing</div>
+            <div class="reel-progress"></div>
           </div>
-          <div class="card-actions">
-            <a class="text-link" href="mailto:dhyand86@gmail.com?subject=Video%20Editing%20Project">Request a sample
-              edit</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">(05) Experience</p>
+          <h2 class="display" data-split>Where I've <span class="serif">worked</span></h2>
+        </div>
+        <p class="section-lede" data-reveal>Real work experience and a practical internship foundation.</p>
+      </header>
+      <div class="xp-list" data-timeline>
+        <span class="xp-line" aria-hidden="true"><span class="xp-line-fill"></span></span>
+        <article class="xp-item">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <span class="xp-date">Feb 2026 — Present</span>
+          <div class="xp-body">
+            <h3>Frontend Developer</h3>
+            <p class="xp-org">Creative Werk Designs</p>
+            <p>Building responsive interfaces, improving UI consistency, and delivering polished frontend experiences
+              for web projects.</p>
+            <ul class="list-clean" style="margin-top:1rem">
+              <li>Developed a full-stack Laravel-based system — backend logic, database and the interface.</li>
+              <li>WordPress plugin development and website development in WordPress.</li>
+              <li>Responsive pages and reusable UI sections for client websites.</li>
+            </ul>
+            <p class="xp-note"><i class='bx bx-lock-alt'></i> Company projects — names kept confidential.</p>
+          </div>
+        </article>
+        <article class="xp-item">
+          <span class="xp-dot" aria-hidden="true"></span>
+          <span class="xp-date">Jan 2025 — Apr 2025</span>
+          <div class="xp-body">
+            <h3>MERN Intern</h3>
+            <p class="xp-org">Pooja Infotech · Vadodara</p>
+            <p>Hands-on MERN development with real-world workflows: features, API integration, and deployment basics.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top:0">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">(06) What to expect</p>
+          <h2 class="display" data-split>Working <span class="serif">with me</span></h2>
+        </div>
+        <p class="section-lede" data-reveal>Engineering mindset, design-first execution, and a strong focus on
+          responsive, maintainable UI.</p>
+      </header>
+      <ul class="rows" data-rows>
+        <li class="row"><span>01</span><p>Pixel-clean, responsive layouts (mobile-first)</p><i class='bx bx-right-arrow-alt'></i></li>
+        <li class="row"><span>02</span><p>Reusable components and a clean styling system</p><i class='bx bx-right-arrow-alt'></i></li>
+        <li class="row"><span>03</span><p>Thoughtful UX: forms, states, validation, feedback</p><i class='bx bx-right-arrow-alt'></i></li>
+        <li class="row"><span>04</span><p>Deployment-ready MERN integration and API handling</p><i class='bx bx-right-arrow-alt'></i></li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-big" data-contact-big aria-hidden="true">
+        <span>Let's work</span><span class="serif">together</span><span class="outline">Let's work</span><span class="serif">together</span>
+      </div>
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <p class="muted" data-reveal>Open to frontend development roles, freelance opportunities, collaboration, and
+            YouTube/Reels video editing.</p>
+          <a class="contact-email" href="mailto:dhyand86@gmail.com" data-reveal>dhyand86@gmail.com <i class='bx bx-right-arrow-alt'></i></a>
+          <div class="contact-actions" style="margin-top:2rem" data-reveal>
+            <a class="btn" href="tel:+919601141469"><i class='bx bx-phone'></i> +91 9601141469</a>
+            <a class="btn" href="/resume">View resume <i class='bx bx-right-arrow-alt'></i></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <p class="section-lede">Real work experience and practical internship foundation.</p>
-      </div>
-      <div class="stack">
-        <article class="timeline-item reveal">
-          <h3>Frontend Developer · Creative Werk Designs</h3>
-          <p class="timeline-meta">Current</p>
-          <p class="muted">Building responsive interfaces, improving UI consistency, and delivering polished frontend
-            experiences for web projects.</p>
-        </article>
-        <article class="timeline-item reveal">
-          <h3>MERN Intern · Pooja Infotech (Vadodara)</h3>
-          <p class="timeline-meta">Jan 2025 – Apr 2025</p>
-          <p class="muted">Hands-on MERN development with real-world workflows: features, API integration, and
-            deployment basics.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <h2>About</h2>
-        <p class="section-lede">Engineering mindset, design-first execution, and a strong focus on responsive,
-          maintainable UI.</p>
-      </div>
-      <div class="two-col">
-        <div class="panel reveal">
-          <h3>What I do</h3>
-          <p class="muted">
-            I translate business goals and Figma designs into production-ready interfaces, with performance,
-            accessibility, and clean CSS as priorities.
-          </p>
-          <p class="muted">
-            I also work end-to-end on MERN projects: authentication, APIs, and core flows like cart, checkout, and order
-            tracking.
-          </p>
-          <a class="text-link" href="about.html">Read more about me</a>
-        </div>
-        <div class="panel reveal">
-          <h3>What you can expect</h3>
-          <ul class="list-clean bullets">
-            <li>Pixel-clean, responsive layouts (mobile-first)</li>
-            <li>Reusable components and clean styling system</li>
-            <li>Thoughtful UX: forms, states, validation, feedback</li>
-            <li>Deployment-ready MERN integration and API handling</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact section reveal">
-      <h2>Let's work together</h2>
-      <p>Open to frontend development roles, freelance opportunities, collaboration, and YouTube/Reels video editing.
-      </p>
-      <div class="quick-contact">
-        <a class="btn primary" href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a>
-        <a class="btn ghost" href="tel:+919601141469">+91 9601141469</a>
+        <a class="magnet-circle" href="mailto:dhyand86@gmail.com" data-magnetic="0.5" data-reveal>Say<br />hello</a>
       </div>
     </section>
   </main>
 
-  <footer class="page-footer">
-    <p>Dhyan Desai | Frontend Developer | Nadiad, Gujarat</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/resume">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:dhyand86@gmail.com">dhyand86@gmail.com</a></li>
+            <li><a href="tel:+919601141469">+91 9601141469</a></li>
+            <li><a href="https://audioloom.onrender.com" target="_blank" rel="noopener noreferrer">AudioLoom ↗</a></li>
+            <li><a href="https://cyberdom.vercel.app/" target="_blank" rel="noopener noreferrer">CyberDom ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Local time · Nadiad, Gujarat</h4>
+          <p class="footer-clock" data-clock>--:--:-- IST</p>
+        </div>
+      </div>
+      <div class="footer-name" aria-hidden="true">Dhyan Desai</div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Dhyan Desai · Frontend Developer · Nadiad, Gujarat</p>
+        <button class="to-top" type="button" data-to-top>Back to top <i class='bx bx-up-arrow-alt'></i></button>
+      </div>
+    </div>
   </footer>
-
 </body>
 
 </html>
