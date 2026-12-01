@@ -3001,3 +3001,15 @@ html:not(.motion) .xp-dot {
     opacity: 1;
   }
 }
+
+/* Brand lockup */
+.brand-name .serif {
+  color: var(--accent);
+  font-size: 1.12em;
+  margin-left: 0.05em;
+}
+
+.footer-brand {
+  font-size: 1rem;
+  color: var(--text);
+}

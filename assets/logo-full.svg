@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
-  <title id="title">Desai Dhyan Logo</title>
-  <desc id="desc">Logo with icon and wordmark for Desai Dhyan.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-labelledby="t">
+  <title id="t">Dhyan Desai</title>
   <defs>
-    <linearGradient id="bg" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e11d48"/>
-      <stop offset="1" stop-color="#f43f5e"/>
+    <linearGradient id="dd-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c9a7ff"/>
+      <stop offset="0.55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ff8bd0"/>
     </linearGradient>
   </defs>
-  <rect x="10" y="10" width="100" height="100" rx="24" fill="url(#bg)"/>
-  <path fill="#0b0b0d" d="M38 30h22c20 0 35 15 35 35s-15 35-35 35H38V30zm18 16v38h4c10 0 18-8 18-19s-8-19-18-19h-4z"/>
-  <circle cx="96" cy="90" r="8" fill="#f43f5e"/>
-  <text x="136" y="56" fill="#f5f5f6" font-size="34" font-family="Sora, sans-serif" font-weight="700" letter-spacing="1.5">DESAI</text>
-  <text x="136" y="92" fill="#f5f5f6" fill-opacity="0.7" font-size="30" font-family="Space Grotesk, sans-serif" font-weight="600" letter-spacing="2">DHYAN</text>
+  <rect width="64" height="64" rx="16" fill="url(#dd-bg)"/>
+  <path d="M16 14h14a18 18 0 0 1 0 36H16Z" fill="none" stroke="#0b0a10" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M25 24h5a8 8 0 0 1 0 16h-5Z" fill="#0b0a10"/>
+  <text x="82" y="43" fill="#f5f2fb" font-family="Sora, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.3">Dhyan <tspan fill="#c9a7ff" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="32">Desai</tspan></text>
 </svg>
